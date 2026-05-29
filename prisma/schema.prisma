@@ -1,0 +1,82 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Room {
+  id         String   @id @default(uuid())
+  code       String   @unique                    // e.g., "DEBATE-42"
+  topic      String
+  status     String   @default("waiting")        // waiting | stance-picking | debating | voting | finished
+  winnerId   String?  @map("winner_id")
+  aiJudgeRaw Json?    @map("ai_judge_raw")       // Full AI scoring breakdown
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  players    Player[]
+  rounds     Round[]
+
+  @@map("rooms")
+}
+
+model Player {
+  id           String   @id @default(uuid())
+  roomId       String   @map("room_id")
+  name         String
+  avatarPrompt String?  @map("avatar_prompt")    // "arrogant tech bro who says 'actually'"
+  avatarEmoji  String   @default("🤖") @map("avatar_emoji")
+  stance       String   @default("pending") @map("stance") // pending | in-favour | not-in-favour
+  isHost       Boolean  @default(false) @map("is_host")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  room         Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  votes        Vote[]
+
+  @@map("players")
+}
+
+model Round {
+  id             String    @id @default(uuid())
+  roomId         String    @map("room_id")
+  roundNumber    Int       @map("round_number")
+  avatar1Message String?   @map("avatar1_message")
+  avatar2Message String?   @map("avatar2_message")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  room           Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  votes          Vote[]
+  aiScore        AiScore?
+
+  @@map("rounds")
+}
+
+model Vote {
+  id        String   @id @default(uuid())
+  roundId   String   @map("round_id")
+  playerId  String   @map("player_id")
+  votedFor  String   @map("voted_for")           // 'avatar1' or 'avatar2'
+  createdAt DateTime @default(now()) @map("created_at")
+
+  round     Round    @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([roundId, playerId])                  // One vote per player per round
+  @@map("votes")
+}
+
+model AiScore {
+  id           String   @id @default(uuid())
+  roundId      String   @unique @map("round_id")
+  avatar1Score Int      @map("avatar1_score")
+  avatar2Score Int      @map("avatar2_score")
+  reasoning    String
+  criteria     Json     // {logic: 8, humor: 6, persuasion: 9, character: 7, stanceLoyalty: 10}
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  round        Round    @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@map("ai_scores")
+}
