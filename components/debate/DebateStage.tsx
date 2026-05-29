@@ -188,9 +188,7 @@ export default function DebateStage({
           if (done) break;
           const chunk = decoder.decode(value, { stream: true });
           
-          // Clean data stream prefixes if any
-          const cleanChunk = chunk.replace(/^[0-9]:"/g, "").replace(/"$/g, "").replace(/\\n/g, "\n");
-          fullMessageText += cleanChunk;
+          fullMessageText += chunk;
           setStreamedText(fullMessageText);
         }
 

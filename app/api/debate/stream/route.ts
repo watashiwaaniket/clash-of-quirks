@@ -36,7 +36,12 @@ export async function POST(req: NextRequest) {
       temperature: 0.85, // High temperature for creative, funny banter
     });
 
-    return result.toTextStreamResponse();
+    return new Response(result.textStream, {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+      },
+    });
   } catch (error) {
     console.error("Error in debate stream API:", error);
     return new Response(
