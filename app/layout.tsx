@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { SfProDisplay } from "sf-pro/display";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Clash of Quirks — AI Avatar Improv Debate Arena",
-  description: "Create quirky AI avatars, pick a forced side, and let them clash in a hilarious multiplayer improv comedy battle judged by Gemini AI!",
+  title: "Clash of Quirks",
+  description:
+    "Create quirky AI avatars, pick a forced side, and let them clash in a hilarious multiplayer improv comedy battle judged by Gemini AI!",
+  icons: {
+    icon: "/favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -23,10 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${SfProDisplay.className} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

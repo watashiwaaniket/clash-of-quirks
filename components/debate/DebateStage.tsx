@@ -253,10 +253,10 @@ export default function DebateStage({
       {/* Stage Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-white/5 gap-3">
         <div className="flex flex-col">
-          <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Debate Arena Stage</span>
-          <h2 className="text-lg font-bold text-white leading-snug">{topic}</h2>
+          <span className="text-sm text-slate-400">Debate Arena Stage</span>
+          <h2 className="text-lg font-semibold text-white tracking-tight">{topic}</h2>
         </div>
-        <div className="px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 border border-white/10 text-slate-300 self-start shrink-0">
+        <div className="px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 self-start shrink-0">
           🏆 Round {Math.min(activeRoundIdx + 1, rounds.length)} / {rounds.length}
         </div>
       </div>
@@ -267,9 +267,9 @@ export default function DebateStage({
         <div className="flex items-center gap-3">
           <span className="text-4xl filter drop-shadow-md">{debater1.avatarEmoji}</span>
           <div className="flex flex-col overflow-hidden">
-            <span className="text-sm font-bold text-white truncate">{debater1.name}</span>
-            <span className="text-[10px] font-bold text-green-400 uppercase tracking-wide">
-              👍 IN FAVOUR
+            <span className="text-sm font-semibold text-white truncate">{debater1.name}</span>
+            <span className="text-sm font-medium text-green-400">
+              👍 In Favour
             </span>
           </div>
         </div>
@@ -277,9 +277,9 @@ export default function DebateStage({
         {/* Debater 2 */}
         <div className="flex items-center gap-3 justify-end text-right">
           <div className="flex flex-col overflow-hidden">
-            <span className="text-sm font-bold text-white truncate">{debater2.name}</span>
-            <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wide">
-              👎 NOT IN FAVOUR
+            <span className="text-sm font-semibold text-white truncate">{debater2.name}</span>
+            <span className="text-sm font-medium text-rose-400">
+              👎 Not In Favour
             </span>
           </div>
           <span className="text-4xl filter drop-shadow-md">{debater2.avatarEmoji}</span>

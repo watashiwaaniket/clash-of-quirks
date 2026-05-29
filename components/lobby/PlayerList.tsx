@@ -14,13 +14,16 @@ interface PlayerListProps {
   activePlayerId: string;
 }
 
-export default function PlayerList({ players, activePlayerId }: PlayerListProps) {
+export default function PlayerList({
+  players,
+  activePlayerId,
+}: PlayerListProps) {
   return (
     <div className="flex flex-col gap-4 w-full">
       <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider text-left">
         Joined Players ({players.length})
       </h3>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {players.map((player) => {
           const isYou = player.id === activePlayerId;
           const hasCustomized = !!player.avatarPrompt;
@@ -68,7 +71,9 @@ export default function PlayerList({ players, activePlayerId }: PlayerListProps)
                   {hasStance ? (
                     <span
                       className={`font-semibold ${
-                        player.stance === "in-favour" ? "text-emerald-400" : "text-rose-400"
+                        player.stance === "in-favour"
+                          ? "text-emerald-400"
+                          : "text-rose-400"
                       }`}
                     >
                       {player.stance === "in-favour" ? "👍 Pro" : "👎 Anti"}

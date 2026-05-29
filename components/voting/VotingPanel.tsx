@@ -115,8 +115,8 @@ export default function VotingPanel({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-white/5 gap-4">
         <div className="flex flex-col">
-          <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Debate Ballot Box</span>
-          <h2 className="text-lg font-bold text-white leading-snug">Vote on the Clash Rounds</h2>
+          <span className="text-sm text-slate-400">Debate Ballot Box</span>
+          <h2 className="text-lg font-semibold text-white tracking-tight">Vote on the Clash Rounds</h2>
         </div>
 
         {/* Round Switcher Tabs */}
@@ -128,7 +128,7 @@ export default function VotingPanel({
                 key={round.id}
                 type="button"
                 onClick={() => setSelectedRoundIdx(idx)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   selectedRoundIdx === idx
                     ? "bg-white/10 text-white shadow-md"
                     : "text-slate-400 hover:text-white"
@@ -147,8 +147,8 @@ export default function VotingPanel({
         <div className="flex flex-col gap-2 p-5 rounded-2xl bg-slate-900/30 border border-slate-500/10">
           <div className="flex items-center gap-2">
             <span className="text-2xl">{debater1.avatarEmoji}</span>
-            <span className="text-xs font-bold text-white truncate">{debater1.name}</span>
-            <span className="text-[9px] font-bold text-green-400 uppercase tracking-wider ml-auto">
+            <span className="text-sm font-semibold text-white truncate">{debater1.name}</span>
+            <span className="text-sm font-medium text-green-400 ml-auto">
               👍 Pro
             </span>
           </div>
@@ -161,8 +161,8 @@ export default function VotingPanel({
         <div className="flex flex-col gap-2 p-5 rounded-2xl bg-teal-950/20 border border-teal-500/10">
           <div className="flex items-center gap-2">
             <span className="text-2xl">{debater2.avatarEmoji}</span>
-            <span className="text-xs font-bold text-white truncate">{debater2.name}</span>
-            <span className="text-[9px] font-bold text-rose-400 uppercase tracking-wider ml-auto">
+            <span className="text-sm font-semibold text-white truncate">{debater2.name}</span>
+            <span className="text-sm font-medium text-rose-400 ml-auto">
               👎 Anti
             </span>
           </div>
@@ -174,7 +174,7 @@ export default function VotingPanel({
 
       {/* Voting Actions */}
       <div className="flex flex-col items-center gap-4 pt-4 border-t border-white/5">
-        <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider">
+        <h3 className="text-sm text-slate-200">
           Who won Round {currentRound.roundNumber}?
         </h3>
 
@@ -184,7 +184,7 @@ export default function VotingPanel({
             type="button"
             onClick={() => handleVote("avatar1")}
             disabled={loading}
-            className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${
               playerVoteForCurrentRound === "avatar1"
                 ? "bg-green-500/20 text-green-400 border border-green-500/50 scale-105"
                 : "bg-slate-900/40 border border-white/5 text-slate-300 hover:bg-slate-900/60"
@@ -199,7 +199,7 @@ export default function VotingPanel({
             type="button"
             onClick={() => handleVote("avatar2")}
             disabled={loading}
-            className={`flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${
               playerVoteForCurrentRound === "avatar2"
                 ? "bg-rose-500/20 text-rose-400 border border-rose-500/50 scale-105"
                 : "bg-slate-900/40 border border-white/5 text-slate-300 hover:bg-slate-900/60"
@@ -226,7 +226,7 @@ export default function VotingPanel({
           <button
             type="button"
             onClick={handleFinalize}
-            className="w-full py-4 text-sm glass-button-primary mt-1"
+            className="w-full py-3 text-lg glass-button-primary mt-2"
           >
             ⚖️ Finalize Game & Calculate Winner
           </button>

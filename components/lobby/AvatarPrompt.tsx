@@ -14,8 +14,22 @@ interface AvatarPromptProps {
 }
 
 const EMOJI_OPTIONS = [
-  "🤖", "👽", "👾", "🦖", "🐙", "🧙", "🤡", "🧛", 
-  "🤠", "🦊", "🦁", "🦥", "🦄", "🍄", "🦈", "🦉"
+  "🤖",
+  "👽",
+  "👾",
+  "🦖",
+  "🐙",
+  "🧙",
+  "🤡",
+  "🧛",
+  "🤠",
+  "🦊",
+  "🦁",
+  "🦥",
+  "🦄",
+  "🍄",
+  "🦈",
+  "🦉",
 ];
 
 const PRESETS = [
@@ -24,15 +38,15 @@ const PRESETS = [
   "A wild conspiracy theorist who firmly believes birds are state-sponsored spy drones",
   "An intense, competitive survivalist who speaks loudly, boldly, and prioritizes power and strategy above all else",
   "A sleepy Victorian child who is incredibly confused by modern technology",
-  "A dramatic Shakespearean actor who treats every single statement as a matter of absolute life and death"
+  "A dramatic Shakespearean actor who treats every single statement as a matter of absolute life and death",
 ];
 
 export default function AvatarPrompt({
   playerId,
   initialName,
   initialPrompt = "",
-  initialEmoji = "🤖",
-  onSuccess
+  initialEmoji = "🐙",
+  onSuccess,
 }: AvatarPromptProps) {
   const [prompt, setPrompt] = useState(initialPrompt || "");
   const [selectedEmoji, setSelectedEmoji] = useState(initialEmoji);
@@ -61,7 +75,11 @@ export default function AvatarPrompt({
     setError("");
 
     try {
-      const updatedPlayer = await setAvatarPrompt(playerId, prompt, selectedEmoji);
+      const updatedPlayer = await setAvatarPrompt(
+        playerId,
+        prompt,
+        selectedEmoji,
+      );
       setIsLocked(true);
       onSuccess(updatedPlayer);
     } catch (err: any) {
@@ -77,7 +95,9 @@ export default function AvatarPrompt({
       <div className="flex items-center justify-between pb-4 border-b border-white/5">
         <div className="flex items-center gap-3">
           <div className="relative group cursor-pointer">
-            <span className="text-3xl filter drop-shadow-md">{selectedEmoji}</span>
+            <span className="text-3xl filter drop-shadow-md">
+              {selectedEmoji}
+            </span>
             {!isLocked && (
               <div className="absolute top-8 left-0 mt-2 p-2 bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-2xl grid grid-cols-4 gap-1.5 z-20 w-[180px] shadow-2xl transition-all scale-0 origin-top-left group-hover:scale-100">
                 {EMOJI_OPTIONS.map((emoji) => (
@@ -96,8 +116,12 @@ export default function AvatarPrompt({
             )}
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Avatar for</span>
-            <span className="text-base font-bold text-white leading-tight truncate max-w-[150px]">{initialName}</span>
+            <span className="text-sm text-slate-400">
+              Avatar for
+            </span>
+            <span className="text-lg font-semibold text-white tracking-tight truncate max-w-[150px]">
+              {initialName}
+            </span>
           </div>
         </div>
 
@@ -113,19 +137,51 @@ export default function AvatarPrompt({
           }`}
         >
           {loading ? (
-            <span className="w-4 h-4 border-2 border-slate-400 border-t-transparent rounded-full animate-spin"></span>
+            <span className="w-4 h-4 border-2 border-slate-400 border-t-transparent rounded-full"></span>
           ) : isLocked ? (
-            <span>✓</span>
+            <span>
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M26.6666 8L12 22.6667L5.33331 16"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
           ) : (
-            <span className="text-sm font-semibold">Lock</span>
+            <span className="text-sm font-semibold">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M26.6666 8L12 22.6667L5.33331 16"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
           )}
         </button>
       </div>
 
       {/* Card Body */}
       <div className="flex-1 flex flex-col gap-4 mt-5">
-        <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+        <div className="flex flex-col gap-1">
+          <label className="text-sm text-slate-200">
             Describe Their Personality
           </label>
           <textarea
@@ -134,31 +190,14 @@ export default function AvatarPrompt({
             placeholder="Describe how they speak, their quirks, their catchphrases... e.g. An overly enthusiastic tech bro who says 'blockchain' and 'synergy' repeatedly."
             disabled={isLocked || loading}
             rows={5}
-            className="w-full text-sm p-4 glass-input rounded-2xl resize-none min-h-[120px] placeholder-slate-500 leading-relaxed"
+            className="w-full text-sm p-4 border border-slate-200/20 rounded-2xl resize-none min-h-[120px] placeholder-slate-500 leading-relaxed"
           />
         </div>
 
-        {error && <span className="text-[11px] font-medium text-red-400">⚠️ {error}</span>}
-
-        {/* Preset Helpers */}
-        {!isLocked && (
-          <div className="flex flex-col gap-2 mt-auto">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              Need ideas? Click a quirk preset:
-            </span>
-            <div className="flex flex-wrap gap-1.5 max-h-[100px] overflow-y-auto pr-1">
-              {PRESETS.map((preset, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handlePresetSelect(preset)}
-                  className="px-2.5 py-1 text-[11px] text-slate-300 bg-white/5 hover:bg-white/10 border border-white/5 rounded-full transition-all text-left truncate max-w-full"
-                >
-                  🎭 {preset.split(" ")[0]} {preset.split(" ")[1]}...
-                </button>
-              ))}
-            </div>
-          </div>
+        {error && (
+          <span className="text-[11px] font-medium text-red-400">
+            ⚠️ {error}
+          </span>
         )}
 
         {isLocked && (
@@ -166,7 +205,8 @@ export default function AvatarPrompt({
             <p className="text-[11px] text-green-400/90 leading-normal flex items-start gap-1.5">
               <span>🔒</span>
               <span>
-                Your character is locked! The AI debater will embody this exact personality during the clash.
+                Your character is locked! The AI debater will embody this exact
+                personality during the clash.
               </span>
             </p>
           </div>

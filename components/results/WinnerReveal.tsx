@@ -86,7 +86,7 @@ export default function WinnerReveal({
 
     return (
       <div className="flex flex-col gap-1.5 w-full">
-        <div className="flex justify-between text-[11px] font-bold text-slate-300 uppercase tracking-wide">
+        <div className="flex justify-between text-sm text-slate-300">
           <span>{label}</span>
           <div className="flex gap-4">
             <span className="text-green-400">{val1}/10</span>
@@ -112,15 +112,15 @@ export default function WinnerReveal({
       {/* Header Tabs */}
       <div className="flex justify-between items-center pb-4 border-b border-white/5 gap-3">
         <div className="flex flex-col">
-          <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Podium & Tally</span>
-          <h2 className="text-lg font-bold text-white leading-snug">The Final Clash Verdict</h2>
+          <span className="text-sm text-slate-400">Podium & Tally</span>
+          <h2 className="text-lg font-semibold text-white tracking-tight">The Final Clash Verdict</h2>
         </div>
 
         <div className="flex gap-1 bg-black/30 p-1 rounded-xl border border-white/5">
           <button
             type="button"
             onClick={() => setActiveTab("podium")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               activeTab === "podium" ? "bg-white/10 text-white" : "text-slate-400 hover:text-white"
             }`}
           >
@@ -129,7 +129,7 @@ export default function WinnerReveal({
           <button
             type="button"
             onClick={() => setActiveTab("judge-card")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               activeTab === "judge-card" ? "bg-white/10 text-white" : "text-slate-400 hover:text-white"
             }`}
           >
@@ -163,7 +163,7 @@ export default function WinnerReveal({
 
           {/* AI Verdict summary */}
           <div className="w-full max-w-xl p-5 mt-6 rounded-2xl bg-teal-950/20 border border-teal-500/10 text-left">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-teal-400 block mb-1">
+            <span className="text-sm font-semibold text-teal-400 block mb-1">
               AI Judge Verdict Explanation
             </span>
             <p className="text-sm text-slate-300 leading-relaxed italic">
@@ -180,8 +180,8 @@ export default function WinnerReveal({
             <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/30 border border-slate-500/5">
               <span className="text-3xl">{debater1.avatarEmoji}</span>
               <div className="flex flex-col">
-                <span className="text-sm font-bold text-white">{debater1.name}</span>
-                <span className="text-[9px] text-green-400 font-bold uppercase">👍 Pro</span>
+                <span className="text-sm font-semibold text-white">{debater1.name}</span>
+                <span className="text-sm font-medium text-green-400">👍 Pro</span>
               </div>
               <span className="text-xl font-extrabold text-green-400 ml-auto">{score1.total}</span>
             </div>
@@ -190,8 +190,8 @@ export default function WinnerReveal({
             <div className="flex items-center gap-3 p-3 rounded-xl bg-teal-950/10 border border-teal-500/5">
               <span className="text-3xl">{debater2.avatarEmoji}</span>
               <div className="flex flex-col">
-                <span className="text-sm font-bold text-white">{debater2.name}</span>
-                <span className="text-[9px] text-rose-400 font-bold uppercase">👎 Anti</span>
+                <span className="text-sm font-semibold text-white">{debater2.name}</span>
+                <span className="text-sm font-medium text-rose-400">👎 Anti</span>
               </div>
               <span className="text-xl font-extrabold text-rose-400 ml-auto">{score2.total}</span>
             </div>
@@ -206,10 +206,9 @@ export default function WinnerReveal({
             {renderProgressBar(score1.stanceLoyalty, score2.stanceLoyalty, "Stance Loyalty")}
           </div>
 
-          {/* Critiques side by side */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div className="p-4 bg-slate-900/30 border border-slate-500/10 rounded-2xl">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-green-400 block mb-1">
+              <span className="text-sm font-semibold text-green-400 block mb-1">
                 Judge Critique for {debater1.name}
               </span>
               <p className="text-xs text-slate-400 leading-relaxed italic">
@@ -218,7 +217,7 @@ export default function WinnerReveal({
             </div>
 
             <div className="p-4 bg-teal-950/10 border border-teal-500/10 rounded-2xl">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400 block mb-1">
+              <span className="text-sm font-semibold text-rose-400 block mb-1">
                 Judge Critique for {debater2.name}
               </span>
               <p className="text-xs text-slate-400 leading-relaxed italic">
@@ -236,7 +235,7 @@ export default function WinnerReveal({
             type="button"
             onClick={handlePlayAgain}
             disabled={loading}
-            className="w-full max-w-sm py-4 text-sm glass-button-primary"
+            className="w-full max-w-sm py-3 text-lg glass-button-primary mt-2"
           >
             {loading ? "Re-initializing Arena..." : "🔄 Reset Arena & Play Again"}
           </button>

@@ -37,10 +37,10 @@ export default function StancePicker({
   };
 
   return (
-    <div className="flex flex-col gap-4 p-6 rounded-3xl liquid-glass text-left w-full max-w-md">
-      <div className="flex flex-col gap-1">
-        <h3 className="text-lg font-bold text-white tracking-tight">Assign Your Side</h3>
-        <p className="text-xs text-slate-400 leading-normal">
+    <div className="flex flex-col gap-6 w-full max-w-md p-8 rounded-3xl liquid-glass text-left">
+      <div className="flex flex-col">
+        <h3 className="text-lg font-semibold text-white tracking-tight">Assign Your Side</h3>
+        <p className="text-md text-slate-400 leading-normal">
           Pick your preferred side. Note: if both players pick the same stance, a coin flip will force one of you onto the opposite stance to keep the clash alive!
         </p>
       </div>

@@ -40,10 +40,17 @@ export default function JoinRoom({ onSuccess }: JoinRoomProps) {
   };
 
   return (
-    <form onSubmit={handleJoin} className="flex flex-col gap-6 w-full max-w-md p-8 rounded-3xl liquid-glass text-left">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-2xl font-bold text-white tracking-tight">Join an Existing Clash</h2>
-        <p className="text-sm text-slate-400">Enter a code below to enter your friend's debate stage!</p>
+    <form
+      onSubmit={handleJoin}
+      className="flex flex-col gap-6 w-full max-w-md p-8 rounded-3xl liquid-glass backdrop-blur-md text-left"
+    >
+      <div className="flex flex-col">
+        <h2 className="text-lg font-semibold text-white tracking-tight">
+          Join an Existing Clash
+        </h2>
+        <p className="text-md text-slate-400">
+          Enter a code below to enter your friend's debate stage!
+        </p>
       </div>
 
       {error && (
@@ -52,8 +59,8 @@ export default function JoinRoom({ onSuccess }: JoinRoomProps) {
         </div>
       )}
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="code" className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+      <div className="flex flex-col gap-1">
+        <label htmlFor="code" className="text-sm text-slate-200">
           Room Code
         </label>
         <input
@@ -62,14 +69,14 @@ export default function JoinRoom({ onSuccess }: JoinRoomProps) {
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder="e.g. QUIRK8"
-          className="w-full px-5 py-3 text-sm glass-input placeholder-slate-500 tracking-wider text-center font-bold"
+          className="w-full px-5 py-3 text-sm glass-input placeholder-slate-500 tracking-wider text-left font-bold"
           maxLength={6}
           disabled={loading}
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="playerName" className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+      <div className="flex flex-col gap-1">
+        <label htmlFor="playerName" className="text-sm text-slate-200">
           Your Nickname
         </label>
         <input
@@ -87,7 +94,7 @@ export default function JoinRoom({ onSuccess }: JoinRoomProps) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-4 text-sm glass-button-primary mt-2"
+        className="w-full py-3 text-lg glass-button-primary mt-2"
       >
         {loading ? "Entering Arena..." : "Join Arena"}
       </button>

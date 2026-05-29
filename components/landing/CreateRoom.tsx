@@ -19,7 +19,7 @@ const FUNNY_TOPICS = [
   "Washing dishes by hand builds supreme moral character",
   "Avocados are inherently evil fruits",
   "Flip phones are vastly superior to smartphones",
-  "Hot dogs are technically sandwiches"
+  "Hot dogs are technically sandwiches",
 ];
 
 export default function CreateRoom({ onSuccess }: CreateRoomProps) {
@@ -59,10 +59,17 @@ export default function CreateRoom({ onSuccess }: CreateRoomProps) {
   };
 
   return (
-    <form onSubmit={handleCreate} className="flex flex-col gap-6 w-full max-w-md p-8 rounded-3xl liquid-glass text-left">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-2xl font-bold text-white tracking-tight">Host a New Clash</h2>
-        <p className="text-sm text-slate-400">Create a room, set the topic, and invite your friends!</p>
+    <form
+      onSubmit={handleCreate}
+      className="flex flex-col gap-6 w-full max-w-md p-8 rounded-3xl liquid-glass backdrop-blur-md text-left"
+    >
+      <div className="flex flex-col">
+        <h2 className="text-lg font-semibold text-white tracking-tight">
+          Host a New Clash
+        </h2>
+        <p className="text-md text-slate-400">
+          Create a room, set the topic, and invite your friends!
+        </p>
       </div>
 
       {error && (
@@ -71,8 +78,8 @@ export default function CreateRoom({ onSuccess }: CreateRoomProps) {
         </div>
       )}
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="hostName" className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+      <div className="flex flex-col gap-1">
+        <label htmlFor="hostName" className="text-sm text-slate-200">
           Your Nickname
         </label>
         <input
@@ -87,8 +94,8 @@ export default function CreateRoom({ onSuccess }: CreateRoomProps) {
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="topic" className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+      <div className="flex flex-col gap-1">
+        <label htmlFor="topic" className="text-sm text-slate-200">
           Debate Topic
         </label>
         <div className="flex gap-2">
@@ -108,7 +115,24 @@ export default function CreateRoom({ onSuccess }: CreateRoomProps) {
             className="px-4 py-2 text-xs glass-pill flex items-center justify-center gap-1 shrink-0"
             disabled={loading}
           >
-            <span>🪄</span> Random
+            <span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 29 29"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M15.1144 17L11.1144 13M17.7948 3V1M23.0473 5.08088L24.4615 3.66667M23.0473 15.6667L24.4615 17.0809M12.4615 5.08088L11.0473 3.66667M25.1282 10.3333H27.1282M5.95621 26.1582L18.2726 13.8418C18.8006 13.3138 19.0646 13.0498 19.1635 12.7454C19.2505 12.4776 19.2505 12.1891 19.1635 11.9213C19.0646 11.6169 18.8006 11.3529 18.2726 10.8248L17.2895 9.84183C16.7615 9.3138 16.4975 9.04979 16.1931 8.95088C15.9253 8.86387 15.6368 8.86387 15.369 8.95088C15.0646 9.04979 14.8006 9.3138 14.2726 9.84183L1.95621 22.1582C1.42819 22.6862 1.16418 22.9502 1.06526 23.2546C0.978247 23.5224 0.978247 23.8109 1.06526 24.0787C1.16418 24.3831 1.42819 24.6471 1.95621 25.1752L2.93922 26.1582C3.46724 26.6862 3.73125 26.9502 4.03569 27.0491C4.30348 27.1361 4.59195 27.1361 4.85974 27.0491C5.16418 26.9502 5.42819 26.6862 5.95621 26.1582Z"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>{" "}
+            Random
           </button>
         </div>
       </div>
@@ -116,7 +140,7 @@ export default function CreateRoom({ onSuccess }: CreateRoomProps) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-4 text-sm glass-button-primary mt-2"
+        className="w-full py-3 text-lg glass-button-primary mt-2"
       >
         {loading ? "Creating Room..." : "Create Room"}
       </button>
